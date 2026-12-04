@@ -9,6 +9,10 @@ permalink: /news/
 
 <div class="news-list">
   <article class="news-item">
+    <div class="news-item__meta"><span>December 7, 2026</span><span>Awards</span></div>
+    <div><h2>Scholarship honors</h2><p>Congratulations to Xi Zhou on receiving the Chengmu Scholarship for Outstanding Talent and to Xueyi Wang on receiving the Xiaomi Scholarship.</p></div>
+  </article>
+  <article class="news-item">
     <div class="news-item__meta"><span>October 15, 2026</span><span>Awards</span></div>
     <div><h2>Scholarship honors</h2><p>Congratulations to Xi Zhou and Xueyi Wang on receiving the National Scholarship, and to Zhongxian Pan on receiving the Special-Class Scholarship.</p></div>
   </article>
