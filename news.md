@@ -13,6 +13,10 @@ permalink: /news/
     <div><h2>Awards at the College of Ecology’s first annual academic conference</h2><p>Congratulations to Xi Zhou on winning first prize in the paper competition and to Zhongxian Pan and Xueyi Wang on winning third prize in the poster competition.</p></div>
   </article>
   <article class="news-item">
+    <div class="news-item__meta"><span>December 24, 2026</span><span>Appointment</span></div>
+    <div><h2>Wenjin Li named a Ph.D. supervisor</h2><p>Congratulations to Professor Wenjin Li on being selected to supervise students pursuing academic doctorates.</p></div>
+  </article>
+  <article class="news-item">
     <div class="news-item__meta"><span>December 7, 2026</span><span>Awards</span></div>
     <div><h2>Scholarship honors</h2><p>Congratulations to Xi Zhou on receiving the Chengmu Scholarship for Outstanding Talent and to Xueyi Wang on receiving the Xiaomi Scholarship.</p></div>
   </article>
