@@ -1,0 +1,50 @@
+---
+layout: default
+title: Lab Life
+permalink: /lab-life/
+body_class: journal-page
+description: Photographs from camp, campus and everyday life at Wenjin Lab.
+---
+<header class="life-intro">
+  <p class="eyebrow">Wenjin Lab / Photo Album</p>
+  <h1>Lab Life <span lang="zh-CN">生活记录</span></h1>
+  <p lang="zh-CN">工作之外，留住我们一起度过的时光。</p>
+</header>
+
+{% comment %}
+Upload photos to files/lab-life/ as YYYY-MM-DD_Short-caption.jpg (or YYYY-MM, YYYY).
+The date and caption are optional. Keep the folder for photos intended for the public site.
+{% endcomment %}
+{% assign photos = site.static_files | sort: 'name' | reverse %}
+{% assign extensions = '.jpg,.jpeg,.png,.webp,.avif' | split: ',' %}
+<div class="life-album">
+  {% for photo in photos %}
+    {% assign directory = photo.path | split: '/' %}
+    {% assign ext = photo.extname | downcase %}
+    {% if directory[1] == 'files' and directory[2] == 'lab-life' and extensions contains ext %}
+      {% assign base = photo.name | remove: photo.extname %}
+      {% assign parts = base | split: '_' %}
+      {% assign stamp = parts | first %}
+      {% assign year = stamp | slice: 0, 4 | plus: 0 %}
+      {% assign caption = base %}
+      {% if parts.size > 1 and year >= 1900 and year < 2200 %}
+        {% assign caption = base | remove_first: stamp | remove_first: '_' %}
+      {% else %}
+        {% assign stamp = '' %}
+      {% endif %}
+      {% assign caption = caption | replace: '-', ' ' | replace: '_', ' ' | escape %}
+      {% assign url = photo.path | relative_url | escape %}
+      <figure>
+        <a href="{{ url }}" data-photo data-caption="{% if stamp != '' %}{{ stamp | escape }} · {% endif %}{{ caption }}">
+          <img src="{{ url }}" alt="{{ caption }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{% if stamp != '' %}<span>{{ stamp | escape }}</span>{% endif %}{{ caption }}</figcaption>
+      </figure>
+    {% endif %}
+  {% endfor %}
+</div>
+<footer class="journal-foot">
+  <a href="{{ '/field-notes/' | relative_url }}">← Field Notes</a>
+  <a href="#main-content">↑ Back to top</a>
+</footer>
+{% include photo-viewer.html %}

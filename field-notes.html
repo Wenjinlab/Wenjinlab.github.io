@@ -1,0 +1,52 @@
+---
+layout: default
+title: Field Notes
+permalink: /field-notes/
+body_class: journal-page
+description: Seven field seasons in the alpine meadows of Qinghai and Gansu, in photographs and notes from the Wenjin Lab team.
+---
+<header class="field-cover">
+  <img src="{{ '/files/field-notes/2026-grid.webp' | relative_url }}" alt="Researchers laying out a survey grid in the alpine meadow" fetchpriority="high">
+  <div>
+    <p class="eyebrow">Qinghai &amp; Gansu &nbsp; / &nbsp; 2020–2026</p>
+    <h1>Field Notes <span lang="zh-CN">野外日志</span></h1>
+    <p lang="zh-CN">从甘南合作到青海河南县，七个野外季的手记。</p>
+  </div>
+</header>
+<nav id="seasons" class="season-index" aria-label="Field seasons">
+  {% for item in site.data.field_notes %}
+  <a href="#year-{{ item.year }}">{{ item.year }}</a>
+  {% endfor %}
+</nav>
+
+{% for item in site.data.field_notes %}
+<article id="year-{{ item.year }}" class="season" lang="zh-CN" aria-labelledby="heading-{{ item.year }}">
+  <div class="season-photos">
+    {% for photo in item.photos %}
+    {% assign file = photo.file | prepend: '/files/field-notes/' | relative_url %}
+    <a href="{{ file }}" data-photo data-caption="{{ item.year }} · {{ photo.alt | escape }}">
+      <img src="{{ file }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+    </a>
+    {% endfor %}
+  </div>
+  <div class="season-copy">
+    <p class="season-date"><strong>{{ item.year }}</strong> <span>{{ item.season }}</span></p>
+    <h2 id="heading-{{ item.year }}">{{ item.title | escape }}</h2>
+    <p class="season-summary" lang="en">{{ item.summary | escape }}</p>
+    {% assign opening = item.notes | first %}
+    <p class="field-entry"><span>{{ opening.date }}</span>{{ opening.text | escape }}</p>
+    <details>
+      <summary><span class="read-more">展开全年日志</span><span class="read-less">收起日志</span> · {{ item.notes | size }} 则</summary>
+      {% for entry in item.notes offset:1 %}
+      <p class="field-entry"><span>{{ entry.date }}</span>{{ entry.text | escape }}</p>
+      {% endfor %}
+      <a class="back-to-index" href="#seasons">返回年份目录 ↑</a>
+    </details>
+  </div>
+</article>
+{% endfor %}
+<footer class="journal-foot">
+  <a href="#seasons">↑ All seasons</a>
+  <a href="{{ '/lab-life/' | relative_url }}">Lab Life →</a>
+</footer>
+{% include photo-viewer.html %}

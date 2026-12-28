@@ -1,0 +1,43 @@
+<dialog class="photo-viewer" aria-labelledby="photo-caption">
+  <button type="button" data-close aria-label="Close photo">×</button>
+  <img alt="">
+  <div>
+    <button type="button" data-prev aria-label="Previous photo">←</button>
+    <p id="photo-caption" aria-live="polite"></p>
+    <button type="button" data-next aria-label="Next photo">→</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('.photo-viewer');
+  if (!viewer.showModal) return;
+  const photos = Array.from(document.querySelectorAll('a[data-photo]'));
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('#photo-caption');
+  let position = 0;
+
+  function show(index) {
+    position = (index + photos.length) % photos.length;
+    const photo = photos[position];
+    image.src = photo.href;
+    image.alt = photo.querySelector('img').alt;
+    caption.textContent = photo.dataset.caption;
+    if (!viewer.open) viewer.showModal();
+  }
+  photos.forEach((photo, index) => photo.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+  }));
+  viewer.querySelector('[data-close]').onclick = () => viewer.close();
+  viewer.querySelector('[data-prev]').onclick = () => show(position - 1);
+  viewer.querySelector('[data-next]').onclick = () => show(position + 1);
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(position - 1);
+    if (event.key === 'ArrowRight') show(position + 1);
+  });
+})();
+</script>

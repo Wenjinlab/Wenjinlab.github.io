@@ -53,6 +53,8 @@ header_pages:
  - publications.md
  - teaching.md
  - news.md
+ - field-notes.html
+ - lab-life.html
 
 # Build settings
 theme: minima
