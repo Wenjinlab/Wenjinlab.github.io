@@ -5,23 +5,32 @@ permalink: /lab-life/
 body_class: journal-page
 description: Photographs from camp, campus and everyday life at Wenjin Lab.
 ---
-<header class="life-intro">
-  <p class="eyebrow">Wenjin Lab / Photo Album</p>
-  <h1>Lab Life <span lang="zh-CN">生活记录</span></h1>
-  <p lang="zh-CN">工作之外，留住我们一起度过的时光。</p>
-</header>
-
 {% comment %}
-Upload photos to files/lab-life/ as YYYY-MM-DD_Short-caption.jpg (or YYYY-MM, YYYY).
-The date and caption are optional. Keep the folder for photos intended for the public site.
+Add files/lab-life/YYYY-MM-DD_Caption.jpg (or YYYY-MM, YYYY, or a plain name).
+The starry sky is the album cover; the remaining pictures run newest first.
 {% endcomment %}
 {% assign photos = site.static_files | sort: 'name' | reverse %}
 {% assign extensions = '.jpg,.jpeg,.png,.webp,.avif' | split: ',' %}
+{% assign cover = '/files/lab-life/2023_The-Milky-Way.webp' %}
+{% assign album_cover = photos | where: 'path', cover | first %}
+<header class="album-cover">
+  {% if album_cover %}
+  <a href="{{ cover | relative_url }}" data-photo data-caption="2023 · 草原上的银河">
+    <img src="{{ cover | relative_url }}" alt="草原上的银河" fetchpriority="high">
+    <span class="album-enlarge">2023 &nbsp; / &nbsp; 草原上的银河 &nbsp; ↗</span>
+  </a>
+  {% endif %}
+  <div>
+    <p class="folio">Wenjin Lab <span></span> Photo album</p>
+    <h1>Lab Life</h1>
+    <p class="archive-name" lang="zh-CN">生活记录</p>
+  </div>
+</header>
 <div class="life-album">
   {% for photo in photos %}
     {% assign directory = photo.path | split: '/' %}
     {% assign ext = photo.extname | downcase %}
-    {% if directory[1] == 'files' and directory[2] == 'lab-life' and extensions contains ext %}
+    {% if directory[1] == 'files' and directory[2] == 'lab-life' and extensions contains ext and photo.path != cover %}
       {% assign base = photo.name | remove: photo.extname %}
       {% assign parts = base | split: '_' %}
       {% assign stamp = parts | first %}
@@ -38,7 +47,7 @@ The date and caption are optional. Keep the folder for photos intended for the p
         <a href="{{ url }}" data-photo data-caption="{% if stamp != '' %}{{ stamp | escape }} · {% endif %}{{ caption }}">
           <img src="{{ url }}" alt="{{ caption }}" loading="lazy" decoding="async">
         </a>
-        <figcaption>{% if stamp != '' %}<span>{{ stamp | escape }}</span>{% endif %}{{ caption }}</figcaption>
+        <figcaption>{% if stamp != '' %}<span>{{ stamp | escape }}</span>{% endif %}{{ caption }}<span aria-hidden="true">↗</span></figcaption>
       </figure>
     {% endif %}
   {% endfor %}

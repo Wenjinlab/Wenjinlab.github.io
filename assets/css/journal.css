@@ -1,110 +1,116 @@
-.journal-page .page-content > .wrapper { max-width: 1120px; padding-top: 36px; }
-.journal-page h1, .journal-page h2, .season-date strong {
-  color: var(--text);
-  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  line-height: 1.12;
-}
-.journal-page h1 { font-size: clamp(44px, 6.6vw, 84px); letter-spacing: -.045em; margin: 8px 0 18px; }
-.journal-page h1 span { display: inline-block; margin-left: .35em; font-size: .36em; letter-spacing: .08em; }
+.journal-page .page-content > .wrapper { max-width: 1120px; padding-top: 38px; }
+.journal-page { --book: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif; --paper: #eeeadd; }
+.journal-page h1, .journal-page h2 { color: var(--text); font-family: var(--book); line-height: 1.25; }
 .journal-page [lang="zh-CN"] { line-break: strict; }
-.field-cover {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(300px, 35vw, 440px);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--surface);
-}
-.field-cover img, .field-cover::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.field-cover img { z-index: -2; object-fit: cover; object-position: 57% 55%; }
-.field-cover::after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(80deg, rgba(5,17,9,.87), transparent 78%), linear-gradient(0deg, rgba(5,17,9,.67), transparent 60%);
-}
-.field-cover > div { padding: clamp(24px, 4vw, 54px); }
-.field-cover p:last-child, .life-intro p:last-child { margin: 0; line-height: 1.8; letter-spacing: .045em; text-wrap: balance; }
-.season-index, .journal-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.journal-page [id] { scroll-margin-top: 96px; }
+.journal-page [data-photo] { cursor: zoom-in; }
+.journal-page [data-photo] img { display: block; }
+.journal-page :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.journal-foot { display: flex; justify-content: space-between; font-size: 15px; padding-top: 24px; border-top: 1px solid var(--line); }
+.archive-intro, .album-cover { display: flex; position: relative; align-items: center; }
+.archive-intro { min-height: 298px; padding: 8px 0 46px; }
+.folio, .season-index, .volume p, .album-enlarge {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: .06em;
 }
-.season-index { padding: 12px 0; scroll-margin-top: 82px; }
-.season-index a, .season-index a:visited { color: var(--muted); text-align: center; flex: 1; padding: 10px 0; }
-.season-index a + a { border-left: 1px solid var(--line); }
-.season-index a:hover, .season-index a:focus-visible { color: var(--acid); background: var(--night-soft); }
-.season {
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
-  padding: 52px 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 74px;
+.folio { display: flex; align-items: center; gap: 16px; color: var(--acid); font-size: 11px; text-transform: uppercase; letter-spacing: .17em; }
+.folio span { width: 36px; height: 1px; background: currentColor; }
+.archive-intro h1, .album-cover h1 { font-weight: 400; font-size: clamp(58px, 7.6vw, 104px); letter-spacing: -.055em; line-height: 1.1; margin: 0; }
+.archive-name { margin: 14px 0 0; font: 24px/1.5 var(--book); letter-spacing: .4em; }
+.prints { position: absolute; right: 3%; width: 43%; height: 90%; max-height: 310px; }
+.prints img {
+  position: absolute;
+  box-sizing: border-box;
+  width: 70%;
+  height: 72%;
+  object-fit: cover;
+  background: var(--paper);
+  padding: 7px 7px 19px;
+  box-shadow: 1px 9px 24px #0006;
 }
-.season-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  position: sticky;
-  top: 102px;
-}
-.journal-page [data-photo] {
-  display: block;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--night-soft);
-  cursor: zoom-in;
-}
-.journal-page [data-photo] img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-.journal-page [data-photo]:hover img { transform: scale(1.035); }
-.season-photos a { aspect-ratio: 1.75; }
-.season-photos a:first-child { grid-column: 1 / -1; aspect-ratio: 2; }
-.season-date { display: flex; align-items: baseline; gap: 18px; margin: 0 0 14px; }
-.season-date strong { font-size: 40px; color: var(--acid); font-weight: 400; }
-.season-date span, .life-album figcaption span { font-size: 13px; letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.season h2 { margin: 0 0 12px; font-size: clamp(25px, 2.4vw, 34px); line-height: 1.4; }
-.season-summary { font: italic 18px/1.5 Georgia, serif; color: var(--muted); margin: 0 0 18px; }
-.field-entry { margin: 0 0 16px; line-height: 1.95; font-size: 16px; }
-.field-entry span { font-size: 13px; font-weight: 700; color: var(--acid-soft); margin-right: 12px; white-space: nowrap; }
-.season summary, .back-to-index { color: var(--acid); font-size: 14px; font-weight: 700; }
-.season summary { padding: 10px 0; cursor: pointer; list-style: none; width: fit-content; }
-.season summary::-webkit-details-marker { display: none; }
-.season summary::before { content: "＋"; padding-right: 6px; }
-.season details[open] summary::before { content: "−"; }
-.season details[open] summary { margin-bottom: 10px; }
-.season .read-less, .season details[open] .read-more { display: none; }
-.season details[open] .read-less { display: inline; }
-.journal-foot { border-top: 1px solid var(--line); padding-top: 22px; font-size: 15px; }
+.prints img:first-child { left: 0; top: 12%; transform: rotate(-10deg); }
+.prints img:nth-child(2) { right: 0; top: 8%; transform: rotate(10deg); }
+.prints img:last-child { left: 14%; top: 22%; transform: rotate(-2deg); }
+.season-index { display: flex; align-items: center; justify-content: space-between; border-block: 1px solid var(--line); }
+.season-index a, .season-index a:visited { flex: 1; text-align: center; color: var(--muted); padding: 16px 0; font-size: 15px; }
+.season-index a:hover, .season-index a[aria-current="true"] { color: var(--acid); box-shadow: inset 0 -2px var(--acid); }
+.archive-list { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 46px 26px; padding: 38px 0 60px; }
+.volume { grid-column: span 2; }
+.volume:nth-child(-n+2), .archive-list:has([hidden]) .volume { grid-column: span 3; }
+.volume > a { display: block; }
+.volume-photo { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 1.62; background: var(--surface); }
+.volume:nth-child(-n+2) .volume-photo, .archive-list:has([hidden]) .volume-photo { aspect-ratio: 2; }
+.volume-photo img, .album-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.volume-photo span { position: absolute; inset: auto 0 0; padding: 36px 20px 12px; color: white; background: linear-gradient(transparent,#07130bc9); font: 38px/1.1 Georgia,serif; }
+.volume p, .volume-byline { display: flex; align-items: baseline; justify-content: space-between; color: var(--muted); }
+.volume p { margin: 18px 0 6px; color: var(--acid); }
+.volume p span { color: var(--muted); font-weight: 400; }
+.volume h2 { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.45; margin: 0 0 10px; }
+.volume-byline { font-size: 14px; }
+.volume-byline span { margin-left: auto; font-size: 13px; }
+.volume-photo img, .life-album img { transition: transform .45s ease; }
+.volume a:hover img, .life-album a:hover img { transform: scale(1.04); }
+.volume a:hover .volume-byline span, .volume a:hover h2 { color: var(--acid); }
 
-.life-intro { padding: 36px 0 42px; }
-.life-intro p:last-child { color: var(--muted); }
-.life-album { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 18px; margin-bottom: 44px; }
-.life-album figure { grid-column: span 2; margin: 0; min-width: 0; }
-.life-album figure:nth-child(5n + 1) { grid-column: span 4; }
-.life-album figure:nth-child(5n + 1) a { aspect-ratio: 2.1; }
-.life-album figure:nth-child(5n + 2) a { aspect-ratio: 1.02; }
-.life-album figure:only-child { grid-column: 1 / -1; }
-.life-album a { aspect-ratio: 4 / 3; }
-.life-album figcaption { margin-top: 10px; font-size: 15px; overflow-wrap: anywhere; }
-.life-album figcaption span { color: var(--acid); padding-right: 12px; }
+/* A narrow date index keeps the entire day's entry on one continuous page. */
+.reader { display: grid; grid-template-columns: 188px minmax(0,1fr); gap: 36px 60px; max-width: 1050px; margin: 0 auto; align-items: start; }
+.reader-heading { grid-column: 1 / -1; padding: 10px 0 32px; border-bottom: 1px solid var(--line); }
+.reader-heading a { font-size: 14px; }
+.reader-heading h1 { margin: 26px 0 16px; font-size: clamp(34px, 4vw, 54px); line-height: 1.36; }
+.reader-heading p { color: var(--muted); font-size: 15px; margin: 0; }
+.reader-heading i { display: inline-block; width: 4px; height: 4px; margin: 0 14px 3px; border-radius: 50%; background: var(--acid); }
+.contents { position: sticky; top: 106px; max-height: calc(100vh - 145px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--surface-raised) transparent; }
+.contents h2 { margin: 0 0 16px; font-weight: 600; font-family: inherit; font-size: 16px; letter-spacing: .12em; }
+.contents ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; list-style: none; }
+.contents li { flex: 0 1 auto; }
+.contents a { display: block; min-width: 38px; padding: 6px 7px; text-align: center; border-radius: 5px; color: var(--muted); background: var(--night-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.contents a:hover, .contents a[aria-current] { color: var(--night); background: var(--acid); }
+.contents select { display: none; }
+.entry { padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
+.entry:last-child { border: 0; margin: 0; }
+.entry h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; font-size: 29px; margin: 0 0 18px; color: var(--acid); }
+.entry h2 span { color: var(--muted); font: 15px/1.6 Arial,sans-serif; }
+.entry p { font-size: 17px; line-height: 2; letter-spacing: .025em; margin: 0 0 12px; overflow-wrap: anywhere; color: #e7eae2; }
+.entry .entry-label { margin-top: 18px; color: var(--acid-soft); font-weight: 600; font-size: 16px; }
+.entry > :last-child { margin-bottom: 0; }
+.entry-images { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+.entry-images a { flex: 1 1 38%; min-width: 0; border-radius: 6px; overflow: hidden; }
+.entry-images a:nth-child(3n+1):nth-last-child(3), .entry-images a:nth-child(3n+1):nth-last-child(3) ~ a { flex-basis: 26%; }
+.entry-images img { width: 100%; height: auto; max-height: 510px; object-fit: contain; }
+.entry-images a:only-child { flex-basis: 100%; }
+.facsimiles img { max-height: none; }
+
+/* Album */
+.album-cover { min-height: clamp(310px, 34vw, 440px); overflow: hidden; border-radius: 12px; background: var(--night-soft); }
+.album-cover > a, .album-cover > a::after { position: absolute; inset: 0; }
+.album-cover > a::after { content: ""; background: linear-gradient(90deg,#040c10ce, transparent 85%), linear-gradient(0deg,#06080c94,transparent 44%); }
+.album-cover > div { position: relative; padding: 42px; pointer-events: none; }
+.album-enlarge { position: absolute; bottom: 20px; right: 26px; z-index: 1; color: white; font-weight: 400; }
+.life-album { columns: 2; column-gap: 32px; margin: 48px 0 20px; }
+.life-album figure { margin: 0; padding: 0 0 36px; break-inside: avoid; }
+.life-album a { display: block; overflow: hidden; border-radius: 7px; background: var(--night-soft); }
+.life-album img { width: 100%; height: auto; }
+.life-album figcaption { display: flex; align-items: baseline; gap: 16px; padding-top: 14px; font: 22px/1.35 Georgia,serif; overflow-wrap: anywhere; }
+.life-album figcaption span { font: 600 12px/1.3 Arial,sans-serif; color: var(--acid); flex: none; letter-spacing: .05em; }
+.life-album figcaption span:last-child { font-size: 18px; margin-left: auto; }
 .photo-viewer {
   background: var(--night);
   color: var(--text);
   border: 1px solid var(--line);
   padding: 0;
   border-radius: 12px;
-  max-width: 94vw;
+  width: min(1100px, 93vw);
   max-height: 96vh;
 }
 .photo-viewer:not([open]) { display: none; }
 .photo-viewer::backdrop { background: rgba(4, 9, 6, .92); }
-.photo-viewer img { display: block; width: auto; max-width: 94vw; max-height: 77vh; margin: auto; object-fit: contain; }
-.photo-viewer > div { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 8px; }
+.viewer-stage { height: 76vh; overflow: auto; background: #080e0a; }
+.viewer-stage img { cursor: zoom-in; margin: auto; width: 100%; height: 100%; object-fit: contain; }
+.viewer-stage.is-zoomed img { width: auto; height: auto; min-width: 150%; max-width: none; cursor: zoom-out; }
+.photo-viewer [data-close] { z-index: 2; }
+.photo-viewer > div:last-child { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 8px; }
 .photo-viewer button {
   padding: 0;
   width: 44px;
@@ -123,32 +129,50 @@
 .photo-viewer button:hover { color: var(--acid); }
 body:has(.photo-viewer[open]) { overflow: hidden; }
 
-@media (max-width: 760px) {
-  .journal-page .page-content > .wrapper { padding-top: 20px; }
-  .field-cover { min-height: 330px; }
-  .field-cover img { object-position: 27% center; }
-  .field-cover::after { background: linear-gradient(0deg, rgba(5,17,9,.96), rgba(5,17,9,.08) 96%); }
-  .field-cover > div { padding: 20px; }
-  .journal-page h1 { font-size: clamp(36px, 9.5vw, 56px); margin-bottom: 12px; }
-  .journal-page h1 span { font-size: .4em; }
-  .journal-page .eyebrow { font-size: 10px; }
-  .journal-page .field-cover p:last-child, .life-intro p:last-child { font-size: 14px; }
-  .season-index a { font-size: clamp(12px, 3.4vw, 16px); }
-  .season { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 32px 0; scroll-margin-top: 66px; }
-  .season-photos { position: static; grid-template-columns: 2fr 1fr; gap: 6px; }
-  .season-photos a { aspect-ratio: 1.7; }
-  .season-photos a:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; min-height: 0; position: relative; }
-  .season-photos a:first-child img { position: absolute; inset: 0; }
-  .season-date strong { font-size: 32px; }
-  .season h2 { font-size: 25px; }
-  .season-summary { font-size: 17px; }
-  .life-intro { padding: 22px 0 30px; }
-  .life-album { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .life-album figure, .life-album figure:nth-child(5n + 1) { grid-column: 1; }
-  .life-album figure:nth-child(n) a { aspect-ratio: auto; }
-  .life-album [data-photo] img { height: auto; }
+
+@media (max-width: 880px) {
+  .archive-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px 20px; }
+  .archive-list .volume:nth-child(n) { grid-column: auto; }
+  .reader { gap: 30px; grid-template-columns: 140px minmax(0, 1fr); }
+  .prints { height: 240px; }
+  .archive-intro { min-height: 240px; }
 }
-@media (max-height: 620px) {
-  .season-photos { position: static; }
-  .photo-viewer img { max-height: 67vh; }
+@media (max-width: 700px) {
+  .journal-page .page-content > .wrapper { padding-top: 22px; }
+  .archive-intro { display: block; padding: 22px 0 26px; }
+  .archive-name { margin-top: 10px; font-size: 18px; }
+  .archive-intro h1, .album-cover h1 { font-size: clamp(48px, 13vw, 76px); }
+  .folio { font-size: 10px; gap: 12px; margin-bottom: 12px; }
+  .prints { width: 90%; height: 50vw; max-height: 266px; position: relative; margin: 6px auto 0; right: 0; }
+  .prints img { padding: 5px 5px 14px; }
+  .archive-list { display: block; padding: 30px 0 0; }
+  .volume { margin-bottom: 36px; }
+  .volume .volume-photo { aspect-ratio: 2; }
+  .volume-photo span { font-size: 32px; }
+  .season-index a { font-size: clamp(11px,3vw,15px); letter-spacing: 0; }
+  .reader { display: block; }
+  .reader-heading { padding: 0 0 20px; }
+  .reader-heading h1 { font-size: 30px; margin: 16px 0 12px; }
+  .reader-heading p { font-size: 13px; }
+  .reader-heading i { margin-inline: 8px; }
+  .contents { top: 66px; background: var(--night); padding: 14px 0; z-index: 5; margin-bottom: 12px; }
+  .contents div { display: none; }
+  .contents select { display: block; padding: 10px; width: 100%; font-size: 16px; background: var(--night-soft); color: var(--text); border-radius: 6px; border: 1px solid var(--line); }
+  .reader .entry { scroll-margin-top: 148px; margin-bottom: 25px; padding-bottom: 25px; }
+  .entry h2 { font-size: 23px; gap: 7px 14px; margin-bottom: 14px; }
+  .entry p { font-size: 16px; line-height: 1.9; }
+  .entry-images { gap: 6px; }
+  .entry-images a:nth-child(n) { flex-basis: 40%; }
+  .entry-images a:only-child { flex-basis: 100%; }
+  .album-cover > div { padding: 24px; }
+  .album-enlarge { font-size: 12px; bottom: 15px; right: 18px; }
+  .life-album { columns: 1; margin-top: 30px; }
+  .life-album figcaption { font-size: 20px; }
+  .life-album figure { padding-bottom: 28px; }
+  .photo-viewer p { font-size: 13px; }
+  .viewer-stage { height: 69vh; }
+}
+@media (max-height: 540px) {
+  .viewer-stage { height: 64vh; }
+  .contents { max-height: 45vh; }
 }

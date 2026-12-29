@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{% assign book = site.data.field_notes | where: "slug", page.volume | first %}
+{% assign notebook = site.data.notebooks[page.volume] %}
+{% assign index_url = '/field-notes/' | relative_url %}
+<article class="reader" lang="zh-CN">
+  <header class="reader-heading">
+    <a href="{{ index_url }}#year-{{ book.year }}">← 野外日志 / {{ book.year }}</a>
+    <h1>{{ book.title | escape }}</h1>
+    <p>{% if book.author != '' %}{{ book.author | escape }}<i></i>{% endif %}{{ book.year }} &nbsp; {{ book.range }}<i></i>{{ book.size }} {{ book.unit }}</p>
+  </header>
+  <nav class="contents" aria-label="本篇目录">
+    <div>
+      <h2>{% if notebook.pages %}页码{% else %}日期{% endif %}目录</h2>
+      <ol>
+        {% for item in notebook.entries %}
+          <li><a href="#entry-{{ forloop.index }}">{{ item.short | escape }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <select aria-label="跳转到指定日期或页面" onchange="if (this.value) location.hash = this.value">
+      <option value="">本篇目录</option>
+      {% for item in notebook.entries %}<option value="entry-{{ forloop.index }}">{{ item.short | escape }}</option>{% endfor %}
+    </select>
+  </nav>
+  <div class="entries{% if notebook.pages %} facsimiles{% endif %}">
+    {% for item in notebook.entries %}
+    <section class="entry" id="entry-{{ forloop.index }}">
+      <h2>{{ item.label | escape }}{% if item.weather %}<span>{{ item.weather | escape }}</span>{% endif %}</h2>
+      {% for block in item.blocks %}
+        {% if block.photos %}
+          <div class="entry-images">
+          {% for photo in block.photos %}
+            {% assign photo_url = photo[0] | prepend: '/files/field-notes/archive/' | relative_url %}
+            {% capture label %}{{ book.year }} · {{ item.short }}{% unless notebook.pages %} · 图 {{ forloop.index }}{% endunless %}{% endcapture %}
+            <a href="{{ photo_url }}" data-photo data-caption="{{ label | escape }}">
+              <img src="{{ photo_url }}" width="{{ photo[1] }}" height="{{ photo[2] }}" alt="{{ label | escape }}" loading="lazy" decoding="async">
+            </a>
+          {% endfor %}
+          </div>
+        {% else %}
+          <p{% if block.heading %} class="entry-label"{% endif %}>{{ block.text | escape }}</p>
+        {% endif %}
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</article>
+<footer class="journal-foot">
+  <a href="{{ index_url }}">← 全部日志</a>
+  <a href="#main-content">返回篇首 ↑</a>
+</footer>
+{% include photo-viewer.html %}

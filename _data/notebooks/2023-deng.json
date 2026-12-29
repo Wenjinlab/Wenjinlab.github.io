@@ -1,0 +1,19 @@
+{
+  "pages": true,
+  "entries": [
+    {"label":"封面","blocks":[{"photos":[["2023-deng-page-01.webp",1661,2150]]}],"short":"封面"},
+    {"label":"样方图示","blocks":[{"photos":[["2023-deng-page-02.webp",1521,2150]]}],"short":"样方图示"},
+    {"label":"7月31日","blocks":[{"photos":[["2023-deng-page-03.webp",1521,2150]]}],"short":"7月31日"},
+    {"label":"8月1日","blocks":[{"photos":[["2023-deng-page-04.webp",1521,2150]]}],"short":"8月1日"},
+    {"label":"8月2日","blocks":[{"photos":[["2023-deng-page-05.webp",1521,2150]]}],"short":"8月2日"},
+    {"label":"8月3日","blocks":[{"photos":[["2023-deng-page-06.webp",1521,2150]]}],"short":"8月3日"},
+    {"label":"8月4–6日","blocks":[{"photos":[["2023-deng-page-07.webp",1521,2150]]}],"short":"8月4–6日"},
+    {"label":"8月7日","blocks":[{"photos":[["2023-deng-page-08.webp",1521,2150]]}],"short":"8月7日"},
+    {"label":"8月8–10日","blocks":[{"photos":[["2023-deng-page-09.webp",1521,2150]]}],"short":"8月8–10日"},
+    {"label":"8月11–13日","blocks":[{"photos":[["2023-deng-page-10.webp",1521,2150]]}],"short":"8月11–13日"},
+    {"label":"8月14日","blocks":[{"photos":[["2023-deng-page-11.webp",1521,2150]]}],"short":"8月14日"},
+    {"label":"8月15日","blocks":[{"photos":[["2023-deng-page-12.webp",1521,2150]]}],"short":"8月15日"},
+    {"label":"8月16–17日","blocks":[{"photos":[["2023-deng-page-13.webp",1521,2150]]}],"short":"8月16–17日"},
+    {"label":"总结","blocks":[{"photos":[["2023-deng-page-14.webp",1521,2150]]}],"short":"总结"}
+  ]
+}

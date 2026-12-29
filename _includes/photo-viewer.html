@@ -1,6 +1,6 @@
 <dialog class="photo-viewer" aria-labelledby="photo-caption">
   <button type="button" data-close aria-label="Close photo">×</button>
-  <img alt="">
+  <div class="viewer-stage"><img alt=""></div>
   <div>
     <button type="button" data-prev aria-label="Previous photo">←</button>
     <p id="photo-caption" aria-live="polite"></p>
@@ -13,12 +13,15 @@
   if (!viewer.showModal) return;
   const photos = Array.from(document.querySelectorAll('a[data-photo]'));
   const image = viewer.querySelector('img');
+  const stage = viewer.querySelector('.viewer-stage');
   const caption = viewer.querySelector('#photo-caption');
   let position = 0;
 
   function show(index) {
     position = (index + photos.length) % photos.length;
     const photo = photos[position];
+    stage.classList.remove('is-zoomed');
+    stage.scrollTo(0, 0);
     image.src = photo.href;
     image.alt = photo.querySelector('img').alt;
     caption.textContent = photo.dataset.caption;
@@ -30,6 +33,14 @@
     show(index);
   }));
   viewer.querySelector('[data-close]').onclick = () => viewer.close();
+  image.addEventListener('click', event => {
+    const rect = image.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    if (stage.classList.toggle('is-zoomed')) {
+      stage.scrollTo(x * image.width - stage.clientWidth / 2, y * image.height - stage.clientHeight / 2);
+    }
+  });
   viewer.querySelector('[data-prev]').onclick = () => show(position - 1);
   viewer.querySelector('[data-next]').onclick = () => show(position + 1);
   viewer.addEventListener('click', event => {

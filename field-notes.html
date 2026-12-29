@@ -3,50 +3,56 @@ layout: default
 title: Field Notes
 permalink: /field-notes/
 body_class: journal-page
-description: Seven field seasons in the alpine meadows of Qinghai and Gansu, in photographs and notes from the Wenjin Lab team.
+description: Field journals from Qinghai and Gansu, 2020–2026.
 ---
-<header class="field-cover">
-  <img src="{{ '/files/field-notes/2026-grid.webp' | relative_url }}" alt="Researchers laying out a survey grid in the alpine meadow" fetchpriority="high">
+<header class="archive-intro">
   <div>
-    <p class="eyebrow">Qinghai &amp; Gansu &nbsp; / &nbsp; 2020–2026</p>
-    <h1>Field Notes <span lang="zh-CN">野外日志</span></h1>
-    <p lang="zh-CN">从甘南合作到青海河南县，七个野外季的手记。</p>
+    <p class="folio">Qinghai &amp; Gansu <span></span> 2020–2026</p>
+    <h1>Field Notes</h1>
+    <p class="archive-name" lang="zh-CN">野外日志</p>
+  </div>
+  <div class="prints" aria-hidden="true">
+    <img src="{{ '/files/field-notes/2025-spring.webp' | relative_url }}" alt="">
+    <img src="{{ '/files/field-notes/2023-light.webp' | relative_url }}" alt="">
+    <img src="{{ '/files/field-notes/2026-grid.webp' | relative_url }}" alt="">
   </div>
 </header>
-<nav id="seasons" class="season-index" aria-label="Field seasons">
-  {% for item in site.data.field_notes %}
-  <a href="#year-{{ item.year }}">{{ item.year }}</a>
-  {% endfor %}
+{% assign years = site.data.field_notes | map: 'year' | uniq %}
+<nav id="seasons" class="season-index" aria-label="按年份查看" lang="zh-CN">
+  <a href="#seasons" aria-current="true">全部</a>
+  {% for year in years %}<a href="#year-{{ year }}">{{ year }}</a>{% endfor %}
 </nav>
-
-{% for item in site.data.field_notes %}
-<article id="year-{{ item.year }}" class="season" lang="zh-CN" aria-labelledby="heading-{{ item.year }}">
-  <div class="season-photos">
-    {% for photo in item.photos %}
-    {% assign file = photo.file | prepend: '/files/field-notes/' | relative_url %}
-    <a href="{{ file }}" data-photo data-caption="{{ item.year }} · {{ photo.alt | escape }}">
-      <img src="{{ file }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
-    </a>
-    {% endfor %}
-  </div>
-  <div class="season-copy">
-    <p class="season-date"><strong>{{ item.year }}</strong> <span>{{ item.season }}</span></p>
-    <h2 id="heading-{{ item.year }}">{{ item.title | escape }}</h2>
-    <p class="season-summary" lang="en">{{ item.summary | escape }}</p>
-    {% assign opening = item.notes | first %}
-    <p class="field-entry"><span>{{ opening.date }}</span>{{ opening.text | escape }}</p>
-    <details>
-      <summary><span class="read-more">展开全年日志</span><span class="read-less">收起日志</span> · {{ item.notes | size }} 则</summary>
-      {% for entry in item.notes offset:1 %}
-      <p class="field-entry"><span>{{ entry.date }}</span>{{ entry.text | escape }}</p>
-      {% endfor %}
-      <a class="back-to-index" href="#seasons">返回年份目录 ↑</a>
-    </details>
-  </div>
-</article>
-{% endfor %}
-<footer class="journal-foot">
-  <a href="#seasons">↑ All seasons</a>
-  <a href="{{ '/lab-life/' | relative_url }}">Lab Life →</a>
-</footer>
-{% include photo-viewer.html %}
+<div class="archive-list" lang="zh-CN">
+  {% for book in site.data.field_notes %}
+    {% if book.year != last_year %}{% assign anchor = true %}{% else %}{% assign anchor = false %}{% endif %}
+    {% assign last_year = book.year %}
+    <article class="volume" data-year="{{ book.year }}"{% if anchor %} id="year-{{ book.year }}"{% endif %}>
+      <a href="{{ book.slug | prepend: '/field-notes/' | append: '/' | relative_url }}">
+        <div class="volume-photo">
+          <img src="{{ book.cover | prepend: '/files/field-notes/' | relative_url }}" alt="" loading="lazy">
+          <span>{{ book.year }}</span>
+        </div>
+        <p>{{ book.range }} <span>{{ book.size }} {{ book.unit }}</span></p>
+        <h2>{{ book.title | escape }}</h2>
+        <div class="volume-byline">{{ book.author | escape }}<span>阅读日志 ↗</span></div>
+      </a>
+    </article>
+  {% endfor %}
+</div>
+<footer class="journal-foot"><a href="#seasons">↑ 年份目录</a><a href="{{ '/lab-life/' | relative_url }}">Lab Life →</a></footer>
+<script>
+(() => {
+  const links = document.querySelectorAll('.season-index a');
+  const cards = document.querySelectorAll('.volume');
+  function filter() {
+    const selected = Array.from(links).find(a => a.hash === location.hash) || links[0];
+    links.forEach(a => a.setAttribute('aria-current', String(a === selected)));
+    cards.forEach(card => {
+      card.hidden = selected !== links[0] && selected.hash !== '#year-' + card.dataset.year;
+    });
+    if (selected !== links[0]) document.querySelector('#seasons').scrollIntoView();
+  }
+  window.addEventListener('hashchange', filter);
+  filter();
+})();
+</script>

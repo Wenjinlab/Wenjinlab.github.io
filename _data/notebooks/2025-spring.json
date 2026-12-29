@@ -1,0 +1,9 @@
+{
+  "pages": true,
+  "entries": [
+    {"label":"封面","blocks":[{"photos":[["2025-spring-page-01.webp",1520,2150]]}],"short":"封面"},
+    {"label":"工作内容 01–04","blocks":[{"photos":[["2025-spring-page-02.webp",1520,2150]]}],"short":"工作内容01–04"},
+    {"label":"工作内容 05–08","blocks":[{"photos":[["2025-spring-page-03.webp",1520,2150]]}],"short":"工作内容05–08"},
+    {"label":"工作内容 09–11","blocks":[{"photos":[["2025-spring-page-04.webp",1520,2150]]}],"short":"工作内容09–11"}
+  ]
+}
